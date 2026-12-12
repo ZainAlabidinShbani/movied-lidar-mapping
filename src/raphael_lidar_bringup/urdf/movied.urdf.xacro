@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<robot name="movied" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="base_frame" default="base_link"/>
+  <!-- The STEP is Y-up in millimetres, with the tires at Y = -180 mm. -->
+  <xacro:arg name="mesh_xyz" default="0 0 0.18"/>
+  <xacro:arg name="mesh_rpy" default="1.57079633 0 1.57079633"/>
+  <xacro:arg name="demo_mounts" default="true"/>
+  <xacro:arg name="extrinsics_file" default="../config/extrinsics.yaml"/>
+  <xacro:arg name="hardware_mounts" default="false"/>
+  <link name="$(arg base_frame)">
+    <visual>
+      <origin xyz="$(arg mesh_xyz)" rpy="$(arg mesh_rpy)"/>
+      <geometry>
+        <mesh filename="package://raphael_lidar_bringup/meshes/movied.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="body">
+        <color rgba="0.70 0.75 0.80 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <xacro:macro name="sensor_mount" params="name mount color:=''">
+    <link name="${mount.frame}">
+      <xacro:if value="${bool(color)}">
+        <visual>
+          <geometry>
+            <cylinder radius="0.028" length="0.048"/>
+          </geometry>
+          <material name="${name}_lidar">
+            <color rgba="${color}"/>
+          </material>
+        </visual>
+      </xacro:if>
+    </link>
+    <joint name="${name}_mount" type="fixed">
+      <parent link="$(arg base_frame)"/>
+      <child link="${mount.frame}"/>
+      <origin xyz="${' '.join(map(str, mount.xyz))}" rpy="${' '.join(map(str, mount.rpy))}"/>
+    </joint>
+  </xacro:macro>
+  <xacro:macro name="sensor_profile" params="profile">
+    <xacro:property name="config_path" value="$(arg extrinsics_file)"/>
+    <xacro:property name="mounts" value="${xacro.load_yaml(config_path)[profile]}"/>
+    <xacro:sensor_mount name="front_lidar" mount="${mounts.front}" color="0.27 0.83 0.97 1"/>
+    <xacro:sensor_mount name="rear_lidar" mount="${mounts.rear}" color="1 0.67 0.33 1"/>
+    <xacro:if value="${bool((mounts.get('camera') or dict()).get('frame'))}">
+      <xacro:sensor_mount name="camera" mount="${mounts.camera}"/>
+    </xacro:if>
+    <xacro:if value="${bool((mounts.get('imu') or dict()).get('frame'))}">
+      <xacro:sensor_mount name="imu" mount="${mounts.imu}"/>
+    </xacro:if>
+  </xacro:macro>
+  <xacro:if value="$(arg hardware_mounts)">
+    <xacro:sensor_profile profile="hardware"/>
+  </xacro:if>
+  <xacro:unless value="$(arg hardware_mounts)">
+    <xacro:if value="$(arg demo_mounts)">
+      <xacro:sensor_profile profile="demo"/>
+    </xacro:if>
+  </xacro:unless>
+</robot>

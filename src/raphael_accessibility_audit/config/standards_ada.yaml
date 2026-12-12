@@ -1,0 +1,12 @@
+# Selected measurement checks only. Applicability, exceptions and route compliance need review.
+profile: ada_2010_screening
+rules:
+  corridor_width: {min: 0.915, reference: "403.5.1"}
+  door_width: {min: 0.815, reference: "404.2.3", max_opening_depth_m: 0.610, deep_opening_min: 0.915}
+  protrusion_depth: {max: 0.100, reference: "307.2", leading_edge_m: [0.685, 2.030]}
+  running_slope:
+    reference: "403.3 / 405.2"
+    max_by_surface: {walking: 5.0, ramp: 8.3333333333}
+    absolute: true
+  cross_slope: {max: 2.0833333333, reference: "403.3 / 405.3", absolute: true}
+  step_rise: {max: 6.4, possible_bevel_max: 13.0, reference: "303.2–303.4", absolute: true}

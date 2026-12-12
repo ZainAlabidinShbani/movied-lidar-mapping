@@ -1,0 +1,24 @@
+twist_mux:
+  ros__parameters:
+    topics:
+      navigation:
+        topic: /raphael/motion/nav
+        timeout: 0.25
+        priority: 40
+      docking:
+        topic: /raphael/motion/dock
+        timeout: 0.25
+        priority: 70
+      supervised_teleop:
+        topic: /raphael/motion/teleop
+        timeout: 0.25
+        priority: 90
+    locks:
+      hardware_estop:
+        topic: /raphael/safety/estop_active
+        timeout: 0.25
+        priority: 255
+      health:
+        topic: /raphael/safety/motion_inhibited
+        timeout: 0.25
+        priority: 254

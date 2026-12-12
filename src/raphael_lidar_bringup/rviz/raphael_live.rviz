@@ -1,0 +1,245 @@
+# Live digital twin of Raphael (display-only). No SetInitialPose / SetGoal /
+# PublishPoint tools: this config must never publish anything to the robot graph.
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Floor grid
+      Enabled: true
+      Reference Frame: <Fixed Frame>
+      Plane Cell Count: 40
+      Cell Size: 1
+      Color: 72; 82; 96
+      Alpha: 0.35
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Name: SLAM map (mapping:=true)
+      Enabled: true
+      Alpha: 0.7
+      Color Scheme: map
+      Draw Behind: true
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /raphael/twin/map
+      Update Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /raphael/twin/map_updates
+      Use Timestamp: false
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: 3D map (mapping:=true)
+      Enabled: true
+      Alpha: 0.6
+      Style: Points
+      Size (Pixels): 2
+      Decay Time: 0
+      Color Transformer: AxisColor
+      Axis: Z
+      Use rainbow: false
+      Min Color: 20; 90; 40
+      Max Color: 170; 255; 170
+      Autocompute Value Bounds: false
+      Min Value: 0
+      Max Value: 2.5
+      Position Transformer: XYZ
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /raphael/twin/map_cloud
+      Value: true
+    - Class: rviz_default_plugins/Path
+      Name: Mapped path (mapping:=true)
+      Enabled: true
+      Color: 0; 200; 255
+      Alpha: 1
+      Line Style: Billboards
+      Line Width: 0.04
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /raphael/twin/map_path
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Passage widths (red < 0.90 m)
+      Enabled: true
+      Namespaces:
+        passage_width: true
+        passage_too_narrow: true
+        passage_label: true
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /raphael/twin/passages
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: MoviEd CAD
+      Description Source: Topic
+      Description Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /raphael/twin/robot_description
+      Enabled: true
+      Visual Enabled: true
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Marker Scale: 0.4
+      Show Names: true
+      Show Arrows: true
+      Show Axes: true
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Front LiDAR (.57) raw
+      Enabled: false
+      Alpha: 0.9
+      Style: Flat Squares
+      Size (m): 0.02
+      Decay Time: 0
+      Color Transformer: FlatColor
+      Color: 69; 212; 247
+      Position Transformer: XYZ
+      Queue Size: 5
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /raphael/livox/lidar_192_168_24_57
+      Value: false
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Rear LiDAR (.58) raw
+      Enabled: false
+      Alpha: 0.9
+      Style: Flat Squares
+      Size (m): 0.02
+      Decay Time: 0
+      Color Transformer: FlatColor
+      Color: 255; 170; 84
+      Position Transformer: XYZ
+      Queue Size: 5
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /raphael/livox/lidar_192_168_24_58
+      Value: false
+    - Class: rviz_default_plugins/PointCloud2
+      Name: LiDAR (body filtered)
+      Enabled: true
+      Alpha: 0.5
+      Style: Flat Squares
+      Size (m): 0.02
+      Decay Time: 0.2
+      Color Transformer: FlatColor
+      Color: 150; 158; 170
+      Position Transformer: XYZ
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Best Effort
+        Value: /raphael/lidar/unified_cloud
+      Value: true
+    - Class: rviz_default_plugins/Odometry
+      Name: Odometry trail
+      Enabled: true
+      Keep: 200
+      Position Tolerance: 0.05
+      Angle Tolerance: 0.1
+      Shape:
+        Value: Arrow
+        Color: 235; 235; 240
+        Alpha: 0.6
+        Shaft Length: 0.3
+        Shaft Radius: 0.03
+        Head Length: 0.1
+        Head Radius: 0.07
+      Covariance:
+        Value: false
+      Topic:
+        Depth: 10
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+        Value: /raphael/odom
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Obstacle points (coloured by object)
+      Enabled: true
+      Alpha: 1
+      Style: Flat Squares
+      Size (m): 0.035
+      Decay Time: 0
+      Color Transformer: RGB8
+      Position Transformer: XYZ
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Best Effort
+        Value: /raphael/perception/obstacle_points
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Detected objects
+      Enabled: true
+      Namespaces:
+        objects: true
+        object_edges: true
+        object_labels: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+        Value: /raphael/perception/object_markers
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Name: Twin overlay
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+        Value: /raphael/twin/overlay
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 22; 26; 33
+    Fixed Frame: raphael_odom
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 8
+      Pitch: 0.75
+      Yaw: 0.9
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.3
+      Target Frame: raphael_base_link
+    Saved: ~
+Window Geometry:
+  Width: 1280
+  Height: 820
+  X: 40
+  Y: 30

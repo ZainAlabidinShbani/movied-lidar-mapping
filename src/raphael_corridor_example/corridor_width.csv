@@ -1,0 +1,5 @@
+station,frame,x_m,expected_m,measured_m,error_m,status
+west,odom,-3.2,2.4,2.400,-0.000,measured
+before_door,odom,-1.6,2.4,2.400,-0.000,measured
+protrusion,odom,1.8,2.1,2.100,+0.000,measured
+east,odom,3.2,2.4,2.400,+0.000,measured

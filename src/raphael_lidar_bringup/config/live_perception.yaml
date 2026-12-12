@@ -1,0 +1,46 @@
+# Live twin perception parameters (raphael_live_twin.launch.py).
+raphael_lidar_fusion:
+  ros__parameters:
+    # Robot body + LiDAR brackets in raphael_base_link, metres. Self-hits with
+    # the calibrated mount (2026-12-10): x -0.25..0.26, y -0.32..0.32 (wheels),
+    # z 0.07..0.27, centred on the base. The box adds about 4 cm of margin.
+    self_filter: true
+    self_filter_min: [-0.36, -0.36, -0.10]
+    self_filter_max: [0.36, 0.36, 0.45]
+raphael_object_detector:
+  ros__parameters:
+    fixed_frame: raphael_odom     # gravity aligned, floor at z = 0
+    window_s: 0.3                 # accumulate 3 clouds (robot stamps)
+    show_structures: true
+    ground_cell: 0.25
+    ground_window: 5
+    ground_tolerance: 0.08
+    floor_z: 0.0
+    max_ground_rise: 0.30
+    max_ground_drop: 0.35
+    ground_quantile: 0.1
+    ground_min_points: 4
+    ground_window_percentile: 20.0
+    max_height: 2.2
+    # 15 cm cells and 20 points: on a 10 s live recording (robot parked) boxes
+    # appearing/disappearing per frame fell from 8.8 to 1.3. Objects closer
+    # than 15 cm to each other merge into one box.
+    cluster_cell: 0.15
+    min_points: 20
+    max_range: 8.0
+    low_height: 0.25
+    structure_length: 2.0
+    wall_width: 0.40              # long and at most this thick: wall
+    # Inverted Livox at 0.273 m: highest ray 7.3 deg above horizontal (measured
+    # 2026-12-10). Objects reaching that limit are flagged top-hidden.
+    sensor_height: 0.273
+    fov_up_deg: 7.3
+    top_margin: 0.05
+    # Tracking: stable ids, shown after 3 frames (drops short-lived noise),
+    # kept through 3 missed frames (no blinking), smoothed boxes, class and
+    # top-hidden flag = majority over the last 8 frames.
+    track_gate: 0.6
+    track_min_hits: 3
+    track_max_missed: 3
+    track_smoothing: 0.5
+    track_label_history: 8

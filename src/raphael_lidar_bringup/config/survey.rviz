@@ -1,0 +1,140 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Floor grid
+      Plane Cell Count: 40
+      Cell Size: 1
+      Color: 72; 82; 96
+      Alpha: 0.35
+      Enabled: true
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Name: 2D occupancy
+      Alpha: 0.72
+      Color Scheme: map
+      Draw Behind: true
+      Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /raphael/survey/occupancy
+      Enabled: true
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: 3D facility map
+      Alpha: 0.45
+      Color Transformer: AxisColor
+      Axis: Z
+      Use Rainbow: true
+      Autocompute Value Bounds: false
+      Min Value: 0.0
+      Max Value: 2.9
+      Position Transformer: XYZ
+      Style: Points
+      Size (Pixels): 2
+      Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /raphael/survey/cloud
+      Enabled: true
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Unified LiDAR
+      Alpha: 0.95
+      Color Transformer: FlatColor
+      Color: 56; 224; 255
+      Position Transformer: XYZ
+      Style: Flat Squares
+      Size (m): 0.045
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Best Effort
+        Value: /raphael/lidar/unified_cloud
+      Enabled: true
+      Value: true
+    - Class: rviz_default_plugins/Path
+      Name: Survey path
+      Alpha: 0.85
+      Color: 72; 235; 168
+      Line Style: Lines
+      Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /raphael/survey/path
+      Enabled: true
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Facility widths
+      Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /raphael/survey/width_markers
+      Enabled: true
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: MoviEd CAD
+      Description Source: Topic
+      Description Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /raphael/visual_description
+      Visual Enabled: true
+      Enabled: true
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Name: Survey gaps
+      Alpha: 0.8
+      Draw Behind: true
+      Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /raphael/survey/coverage_states
+      Enabled: false
+      Value: false
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Coverage heatmap
+      Color Transformer: Intensity
+      Channel Name: intensity
+      Autocompute Intensity Bounds: true
+      Use rainbow: true
+      Position Transformer: XYZ
+      Style: Flat Squares
+      Size (m): 0.10
+      Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /raphael/survey/coverage
+      Enabled: false
+      Value: false
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+      Value: false
+  Enabled: true
+  Global Options:
+    Background Color: 22; 26; 33
+    Fixed Frame: odom
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 14
+      Pitch: 0.88
+      Yaw: 0.85
+      Target Frame: base_link
+    Saved: ~
+Window Geometry:
+  Width: 1280
+  Height: 820
+  X: 40
+  Y: 30

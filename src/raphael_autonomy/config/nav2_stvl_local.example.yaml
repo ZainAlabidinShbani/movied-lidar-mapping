@@ -1,0 +1,46 @@
+# Merge into the Humble Nav2 site profile. Replace robot_radius with the measured
+# and validated footprint before bringing up any controller.
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      global_frame: odom
+      robot_base_frame: base_link
+      rolling_window: true
+      width: 5
+      height: 5
+      resolution: 0.05
+      update_frequency: 10.0
+      publish_frequency: 3.0
+      robot_radius: 0.6
+      plugins: [stvl, inflation_layer]
+      stvl:
+        plugin: spatio_temporal_voxel_layer/SpatioTemporalVoxelLayer
+        enabled: true
+        voxel_decay: 3.0
+        decay_model: 0
+        voxel_size: 0.05
+        mark_threshold: 0
+        track_unknown_space: true
+        observation_sources: front_mark rear_mark
+        front_mark:
+          topic: /raphael/perception/navigation/front
+          data_type: PointCloud2
+          marking: true
+          clearing: false
+          obstacle_range: 5.0
+          min_obstacle_height: 0.04
+          max_obstacle_height: 2.1
+          clear_after_reading: true
+        rear_mark:
+          topic: /raphael/perception/navigation/rear
+          data_type: PointCloud2
+          marking: true
+          clearing: false
+          obstacle_range: 5.0
+          min_obstacle_height: 0.04
+          max_obstacle_height: 2.1
+          clear_after_reading: true
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        inflation_radius: 0.45
+        cost_scaling_factor: 3.0

@@ -1,0 +1,12 @@
+# Site template for ISO 21542:2021. Enter reviewer-approved limits and applicability
+# from the licensed edition used at the site. Null rules yield review.
+profile: iso21542_2021_site_template
+rules:
+  corridor_width: null
+  door_width: null
+  protrusion_depth: null
+  obstacle_depth: null
+  floor_clearance: null
+  running_slope: null
+  cross_slope: null
+  step_rise: null

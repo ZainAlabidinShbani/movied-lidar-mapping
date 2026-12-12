@@ -1,0 +1,82 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Floor grid
+      Enabled: true
+      Plane Cell Count: 40
+      Cell Size: 1
+      Color: 72; 82; 96
+      Alpha: 0.35
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Name: Occupancy map
+      Enabled: true
+      Alpha: 0.65
+      Color Scheme: map
+      Draw Behind: true
+      Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /map
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: MoviEd CAD
+      Description Source: Topic
+      Description Topic:
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Value: /raphael/visual_description
+      Enabled: true
+      Visual Enabled: true
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Unified LiDAR
+      Enabled: true
+      Alpha: 0.95
+      Style: Flat Squares
+      Size (m): 0.045
+      Color Transformer: AxisColor
+      Axis: Z
+      Use Rainbow: true
+      Autocompute Value Bounds: false
+      Min Value: 0.0
+      Max Value: 2.9
+      Position Transformer: XYZ
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Reliability Policy: Best Effort
+        Value: /raphael/lidar/unified_cloud
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+      Value: false
+  Enabled: true
+  Global Options:
+    Background Color: 22; 26; 33
+    Fixed Frame: base_link
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 12
+      Pitch: 0.85
+      Yaw: 0.9
+      Target Frame: base_link
+    Saved: ~
+Window Geometry:
+  Width: 1280
+  Height: 820
+  X: 40
+  Y: 30

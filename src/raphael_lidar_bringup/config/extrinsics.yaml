@@ -1,0 +1,49 @@
+# Translation in metres and fixed-axis roll, pitch, yaw in radians.
+# Each pose maps the sensor's message frame into the configured base_frame.
+demo:
+  front:  # 192.168.24.57, synthetic estimate
+    frame: raphael_livox_rf_laser
+    xyz: [0.30, 0.0, 0.15]
+    rpy: [0.0, 0.0, 0.0]
+  rear:  # 192.168.24.58, synthetic estimate
+    frame: raphael_demo_rear_laser
+    xyz: [-0.30, 0.0, 0.15]
+    rpy: [0.0, 0.0, 3.14159265]
+hardware:
+  front:  # 192.168.24.57
+    frame: null
+    xyz: null
+    rpy: null
+  rear:  # 192.168.24.58
+    frame: null
+    xyz: null
+    rpy: null
+  camera:
+    frame: null
+    xyz: null
+    rpy: null
+  imu:
+    frame: null
+    xyz: null
+    rpy: null
+live:
+  # The live robot's driver publishes BOTH clouds (front .57 and rear .58) in this
+  # one frame, so the live twin publishes exactly one static transform,
+  # parent -> lidar.frame. Never add a separate rear transform here.
+  # z, roll and pitch come from scripts/estimate_lidar_mount.py (floor fit);
+  # x, y and yaw from `ros2 run raphael_lidar_bringup raphael_heading_check`
+  # while the robot is driven (hand-eye calibration against odometry).
+  lidar:
+    parent: raphael_base_link
+    frame: raphael_livox_rf_laser
+    # z, roll, pitch, upside_down: floor fit 2026-12-10 (estimate_lidar_mount.py,
+    # 46k floor inliers, rms 5.8 mm; IMU gravity agrees within 0.3 deg).
+    # x, y, yaw: raphael_heading_check 2026-12-10, 180 s drive, 19 straight
+    # stretches and 89 turn pairs: straight-ahead motion seen at -43.5 deg
+    # (p10..p90 -45.5..-41.9) with the old yaw 0 placeholder, +0.05 deg after
+    # the fix; hand-eye position spread +-3 mm. The robot's self-hits are then
+    # centred on raphael_base_link to 1 cm. The sensor sits at the FRONT-LEFT
+    # corner (y > 0) despite the "rf" in the frame name, turned 43.5 deg left.
+    xyz: [0.242, 0.155, 0.273]
+    rpy: [0.0102, -0.0301, 0.7585]
+    upside_down: true  # true adds roll = pi (sensor mounted inverted)

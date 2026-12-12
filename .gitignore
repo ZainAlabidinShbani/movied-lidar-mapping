@@ -1,0 +1,30 @@
+# colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Frontend
+node_modules/
+dist/
+
+# Editor and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Run output (user data, not source)
+survey_runs/
+*.bag
+*.db3
+*.mcap
+
+# Large or third-party files kept out of the repo
+src/raphael_lidar_bringup/stl files/
+src/raphael_lidar_bringup/docs/MoviEd Handbook_Gen4.pdf

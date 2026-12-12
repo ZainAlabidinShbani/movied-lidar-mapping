@@ -1,0 +1,20 @@
+[Unit]
+Description=MoviEd diagnostic watchdog
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=raphael
+EnvironmentFile=/etc/raphael/fleet-watchdog.env
+ExecStart=/bin/bash -c 'source /opt/ros/humble/setup.bash && source "${RAPHAEL_OVERLAY_SETUP}" && exec ros2 launch raphael_fleet_supervisor watchdog.launch.py mode:=hardware autostart:=true params_file:="${RAPHAEL_WATCHDOG_PARAMS}"'
+Restart=always
+RestartSec=10
+TimeoutStopSec=15
+KillSignal=SIGINT
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

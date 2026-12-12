@@ -1,0 +1,9 @@
+/tf:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 100
+/tf_static:
+  reliability: reliable
+  durability: transient_local
+  history: keep_all
