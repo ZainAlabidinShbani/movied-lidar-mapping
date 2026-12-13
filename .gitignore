@@ -28,3 +28,7 @@ survey_runs/
 # Large or third-party files kept out of the repo
 src/raphael_lidar_bringup/stl files/
 src/raphael_lidar_bringup/docs/MoviEd Handbook_Gen4.pdf
+
+# Original recordings are distributed as GitHub Release assets
+/videos/*.mp4
+/videos/*.webm

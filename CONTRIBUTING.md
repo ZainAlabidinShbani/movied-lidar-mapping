@@ -8,8 +8,8 @@ Thank you for your interest in Raphael. Issues and pull requests are welcome.
 2. Clone the repository with its submodule, and build it:
 
    ```bash
-   git clone --recurse-submodules https://github.com/ZainAlabidinShbani/movied-lidar-mapping.git
-   cd movied-lidar-mapping
+   git clone --recurse-submodules https://github.com/ZainAlabidinShbani/movied-lidar-mapping.git ~/raphael_ws
+   cd ~/raphael_ws
    source /opt/ros/humble/setup.bash
    rosdep install --from-paths src --ignore-src --rosdistro humble -y
    colcon build --symlink-install
